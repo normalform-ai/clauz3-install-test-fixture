@@ -5,14 +5,14 @@ A tiny external trusted layer used as a fixture for testing the
 cross-repo path.
 
 This repo is **not** a production tool. It exists so we can verify that
-`clauz3 install` correctly copies a trusted `tools/<domain>/` layer out of
+`clauz3 install` correctly copies a trusted `cz3tools/<domain>/` layer out of
 an arbitrary external repo into a consumer project, and that the consumer's
 prover then accepts agent programs written against the installed layer.
 
 ## Layout
 
 ```
-tools/email/trusted/
+cz3tools/email/trusted/
     effects.py    # send_email(addr, msg)
     contracts.py  # only, unique_recipients, at_most, no_guarantees
 cases/
@@ -26,12 +26,12 @@ cases/
 git clone https://github.com/normalform-ai/clauz3-install-test-fixture.git
 cd /path/to/some/consumer-project
 clauz3 install /path/to/clauz3-install-test-fixture --skills
-# -> tools/email/ and agents/skills/email/SKILL.md are created
-clauz3 prove --trusted-root tools/email/trusted plan.py
+# -> .clauz3/cz3tools/email/ and .clauz3/skills/email/SKILL.md are created
+clauz3 prove --trusted-root .clauz3/cz3tools/email/trusted plan.py
 ```
 
 Where `plan.py` is an agent-authored program that imports
-`tools.email.trusted.effects.send_email` and decorates `main` with
+`cz3tools.email.trusted.effects.send_email` and decorates `main` with
 `@clauz3.guarantee(...)`. See `cases/only_bob_pass.py` and
 `cases/only_bob_fail.py` for examples.
 

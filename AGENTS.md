@@ -5,12 +5,12 @@ through `clauz3`.
 
 This is a **test fixture**: the trusted layer here is intentionally tiny.
 A consumer project installs it with `clauz3 install /path/to/this/repo`
-and then proves agent programs against the resulting `tools/email/trusted/`.
+and then proves agent programs against the resulting `.clauz3/cz3tools/email/trusted/`.
 
 ## Tools
 
 ```python
-from tools.email.trusted.effects import send_email
+from cz3tools.email.trusted.effects import send_email
 ```
 
 `send_email(addr: str, msg: str) -> None` — sends one email.
@@ -19,7 +19,7 @@ Trusted precondition: `addr` must contain `"@"`.
 ## Available contracts
 
 ```python
-from tools.email.trusted import contracts as emails
+from cz3tools.email.trusted import contracts as emails
 
 emails.only(addresses)        # every recipient is in the allowlist
 emails.unique_recipients()    # no address is emailed twice
